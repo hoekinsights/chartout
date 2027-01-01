@@ -218,7 +218,7 @@ data = cart.to_dict()
 
 ## Store
 
-`Store(item=None, view=StoreView.CART, shipping_location=None, theme=None)`
+`Store(item=None, view=StoreView.CART, shipping_location=None, theme=None, orientation='horizontal', agent_tools=False)`
 
 The `Store` widget manages cart state, the active product preview, checkout view, and shipping location. State is synced to the front-end via traitlets.
 
@@ -240,6 +240,8 @@ The supported _parameters_ are:
 - _view_: Initial widget view: `"cart"` (default) or `"checkout"`. Use `StoreView.CART` / `StoreView.CHECKOUT`. See [StoreView](#storeview).
 - _shipping_location_: Pre-fills checkout country/state, e.g. `{"country": "NL"}` or `{"country": "US", "state": "CA"}`.
 - _theme_: Optional look-and-feel overrides. Each key maps to a `--chartout-*` CSS variable. See [Theme](#theme).
+- _orientation_: `"horizontal"` (default) puts the cart beside the product when there is room, `"vertical"` always below it.
+- _agent_tools_: `True` offers the store to an AI agent in your browser: it can list the products, show a design on one, and fill the cart. The tools are registered with [WebMCP](https://developer.chrome.com/docs/ai/webmcp) where the browser has it, and are on `window.chartout.tools`. Checkout and payment stay with you. Use it for one store per notebook.
 
 ### add_item
 

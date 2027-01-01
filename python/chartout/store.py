@@ -164,6 +164,11 @@ class Store(anywidget.AnyWidget):
         default_value={"country": "", "state": ""},
     ).tag(sync=True)
 
+    orientation = traitlets.Enum(
+        ["horizontal", "vertical"], default_value="horizontal"
+    ).tag(sync=True)
+
+    agent_tools = traitlets.Bool(False).tag(sync=True)
 
     def __init__(
         self,
@@ -172,6 +177,8 @@ class Store(anywidget.AnyWidget):
         view: Union[StoreView, str] = StoreView.CART,
         shipping_location: Optional[Dict[str, str]] = None,
         theme: Optional[Theme] = None,
+        orientation: str = "horizontal",
+        agent_tools: bool = False,
         **kwargs,
     ):
         """Initialize the Store widget.
@@ -184,6 +191,11 @@ class Store(anywidget.AnyWidget):
             theme: Optional look-and-feel overrides. Each key maps to a
                 `--chartout-*` CSS variable, e.g.
                 `{'accent': '#db2777', 'radius': '12px'}`. See `Theme`.
+            orientation: `'horizontal'` (default) puts the cart beside the
+                product when there is room, `'vertical'` always below it.
+            agent_tools: Offer the store to an AI agent in your browser, as WebMCP
+                tools and on `window.chartout.tools`. Checkout and payment stay
+                with you. Use it for one store per notebook.
         """
         super().__init__(**kwargs)
         if theme is not None:
@@ -191,6 +203,8 @@ class Store(anywidget.AnyWidget):
         # Open checkout URL from kernel-side
         self.on_msg(self._handle_frontend_msg)
         self.view = view
+        self.orientation = orientation
+        self.agent_tools = agent_tools
         if shipping_location is not None:
             self.shipping_location = shipping_location
         self.active_texture = None
