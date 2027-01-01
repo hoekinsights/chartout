@@ -282,8 +282,7 @@ class Store(anywidget.AnyWidget):
 
 
 # Functions
-# The widget can show products of colored fabric.
-DEFAULT_STORE_URL = "https://api.chartout.io/v1/products/?features=fabric_color"
+DEFAULT_STORE_URL = "https://api.chartout.io/v1/products/"
 
 # Single cache: store URL -> full products response (shared by products() and ID lookups).
 _products_cache: Dict[str, Any] = {}
