@@ -1,4 +1,5 @@
 import pytest
+import traitlets
 import chartout
 
 
@@ -24,6 +25,16 @@ def test_store_with_cart_item():
     store = chartout.Store(chartout.Cart([item]))
     assert len(store.cart) == 1
     assert store.cart[0]['id'] == 'canvas_10x10'
+
+
+def test_store_orientation_and_agent_tools():
+    default = chartout.Store()
+    assert (default.orientation, default.agent_tools) == ('horizontal', False)
+    store = chartout.Store(orientation='vertical', agent_tools=True)
+    state = store.get_state(['orientation', 'agent_tools'])
+    assert state == {'orientation': 'vertical', 'agent_tools': True}
+    with pytest.raises(traitlets.TraitError):
+        chartout.Store(orientation='diagonal')
 
 
 def test_placement_position_defaults():

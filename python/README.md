@@ -148,6 +148,8 @@ store
 |---|---|---|---|
 | `view` | `'cart'`, `'checkout'` | `'cart'` | Starting view |
 | `shipping_location` | `{'country': 'NL'}` | — | Pre-fills country/state in checkout |
+| `orientation` | `'horizontal'`, `'vertical'` | `'horizontal'` | Cart beside the product when there is room, or always below it |
+| `agent_tools` | `True`, `False` | `False` | Lets an AI agent in your browser show designs and fill the cart |
 
 ```python
 store = chartout.Store(item, view='checkout', shipping_location={'country': 'NL'})
