@@ -60,3 +60,17 @@ def test_public_api():
     assert not hasattr(chartout, 'altair_comet')
     assert not hasattr(chartout, 'altair_heatmap')
     assert not hasattr(chartout, 'altair_map_selection')
+
+
+def test_item_with_more_prints():
+    item = chartout.item('tshirt_black_m', {'default': b'front', 'back': b'back'}, scale=0.5, validate=False)
+    store = chartout.Store(item)
+    shown = {p['id']: (p['content'], p['user_position']['scale']) for p in store.active_item['placements']}
+    assert shown == {'default': (b'front', 0.5), 'back': (b'back', 0.5)}
+    assert store.print_location is None
+
+
+@pytest.mark.parametrize('content', [{'back': 'text'}, {}, 'text'])
+def test_item_refuses_other_content(content):
+    with pytest.raises(TypeError):
+        chartout.item('tshirt_black_m', content, validate=False)

@@ -127,6 +127,8 @@ class Store(anywidget.AnyWidget):
     Attributes:
         cart (Cart): An instance of the Cart class containing items currently in the cart.
         active (Dict[str, Any]): A dictionary representing the active item state.
+        print_location (str): The placement in view, of a product with more than one,
+            such as `"default"` or `"back"`.
         init (Dict[str, Any]): A read-only dictionary representing the initial
             state of the store.
     """
@@ -169,6 +171,8 @@ class Store(anywidget.AnyWidget):
     ).tag(sync=True)
 
     agent_tools = traitlets.Bool(False).tag(sync=True)
+
+    print_location = traitlets.Unicode(None, allow_none=True).tag(sync=True)
 
     def __init__(
         self,
@@ -278,7 +282,8 @@ class Store(anywidget.AnyWidget):
 
 
 # Functions
-DEFAULT_STORE_URL = "https://api.chartout.io/v1/products/"
+# The widget can show products of colored fabric.
+DEFAULT_STORE_URL = "https://api.chartout.io/v1/products/?features=fabric_color"
 
 # Single cache: store URL -> full products response (shared by products() and ID lookups).
 _products_cache: Dict[str, Any] = {}

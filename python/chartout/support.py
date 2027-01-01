@@ -229,17 +229,20 @@ def item(
     validate: bool = True,
     **kwargs: Any,
 ) -> CartItem:
-    """Create a CartItem for a single-placement product with minimal boilerplate.
+    """Create a CartItem with minimal boilerplate.
 
     Use an id from chartout.products() as product_id (e.g. `"mug_black_11oz"`, `"canvas_10x10"`).
     content must be VizLike (Altair, matplotlib, Plotly, pyobsplot) or bytes/bytearray (image data).
+    For a product with more placements it can be a dict, such as `{"default": chart, "back": other_chart}`.
     Positioning kwargs (horizontal, vertical, scale, dx, dy) are forwarded to PlacementPosition.
     Set validate=False to skip the API check when product_id is already known to be valid.
     """
-    if not is_viz_like(content) and not isinstance(content, (bytes, bytearray)):
-        raise TypeError(
-            f"content must be VizLike (chart/figure) or bytes/bytearray (image data), got {type(content).__name__}. {_UNSUPPORTED_TEXTURE_MSG}"
-        )
+    contents = content if isinstance(content, dict) and content else {placement_id: content}
+    for each in contents.values():
+        if not is_viz_like(each) and not isinstance(each, (bytes, bytearray)):
+            raise TypeError(
+                f"content must be VizLike (chart/figure) or bytes/bytearray (image data), got {type(each).__name__}. {_UNSUPPORTED_TEXTURE_MSG}"
+            )
     if validate:
         store = kwargs.pop("store", None)
         available_ids = _get_available_product_ids(store=store)
@@ -252,15 +255,10 @@ def item(
     if position is not None or kwargs:
         pos = position or PlacementPosition(**kwargs)
         position_dict = pos.to_dict()
-    placement = Placement(
-        placement_id=placement_id,
-        content=content,
-        position=position_dict,
-    )
     return CartItem(
         id=product_id,
         name=name or product_id,
-        placements=[placement],
+        placements=[Placement(placement_id=place, content=each, position=position_dict) for place, each in contents.items()],
         quantity=quantity,
     )
 
